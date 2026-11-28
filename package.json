@@ -1,15 +1,23 @@
 {
   "name": "netacad-ai-agent",
   "version": "1.0.0",
-  "description": "",
+  "description": "Autonomous NetAcad AI Agent powered by Playwright and Google Gemini",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "node tests/test-runner.js"
   },
-  "keywords": [],
+  "keywords": [
+    "cisco",
+    "netacad",
+    "ai-agent",
+    "playwright",
+    "gemini"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "module",
   "dependencies": {
     "@google/genai": "^3.6.1",
     "dotenv": "^18.0.10",

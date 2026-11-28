@@ -1,0 +1,50 @@
+{
+  "lastUpdated": "2026-11-28T11:17:56.402Z",
+  "history": [
+    {
+      "timestamp": "2026-11-28T11:00:26.270Z",
+      "url": "https://example.com/test",
+      "title": "Test Page",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:01:41.812Z",
+      "url": "https://example.com/test",
+      "title": "Test Page",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:02:47.958Z",
+      "url": "https://example.com/test",
+      "title": "Test Page",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:06:04.725Z",
+      "url": "https://example.com/test",
+      "title": "Test Page",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:17:56.401Z",
+      "url": "https://example.com/test",
+      "title": "Test Page",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    }
+  ],
+  "currentCourse": "Test Course",
+  "currentLesson": "Lesson 1",
+  "summaries": {},
+  "lastVisited": {
+    "timestamp": "2026-11-28T11:17:56.401Z",
+    "url": "https://example.com/test",
+    "title": "Test Page",
+    "course": "Test Course",
+    "lesson": "Lesson 1"
+  }
+}
