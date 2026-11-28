@@ -141,6 +141,46 @@ Identify the single best correct choice. Return ONLY a JSON object:
 }
 
 /**
+ * Detects HTML5 videos or embedded players on the page, plays and fast-forwards them
+ * to the end so NetAcad tracks the video topic as completed/watched.
+ */
+export async function handleEmbeddedVideos(page) {
+    try {
+        const videoResult = await page.evaluate(async () => {
+            const videos = Array.from(document.querySelectorAll('video'));
+            if (videos.length === 0) {
+                return { found: false, count: 0 };
+            }
+
+            for (const v of videos) {
+                try {
+                    v.muted = true;
+                    await v.play().catch(() => {});
+                    if (v.duration && !isNaN(v.duration) && v.duration > 0) {
+                        // Fast forward right to the end to trigger completion events
+                        v.currentTime = Math.max(0, v.duration - 0.2);
+                        v.dispatchEvent(new Event('timeupdate'));
+                        v.dispatchEvent(new Event('ended'));
+                    }
+                } catch {
+                    // Ignore DOM playback errors
+                }
+            }
+
+            return { found: true, count: videos.length };
+        });
+
+        if (videoResult.found) {
+            logger.info(`Detected and fast-forwarded ${videoResult.count} embedded video(s) to completion.`);
+        }
+        return videoResult;
+    } catch (err) {
+        logger.warn(`Could not process embedded videos: ${err.message}`);
+        return { found: false, count: 0 };
+    }
+}
+
+/**
  * Clicks the right navigation arrow to advance to the next NetAcad lesson
  */
 export async function advanceToNextTopic(page) {
@@ -236,7 +276,10 @@ export async function startAutoStudy(page, callbacks = {}, maxTopics = 10) {
         recordVisit(currentUrl, title);
         recordSummary(title, summary);
 
-        // 3. Solve Inline Practice / Check Your Understanding
+        // 3. Skip/Fast-forward embedded videos from start to finish
+        await handleEmbeddedVideos(page);
+
+        // 4. Solve Inline Practice / Check Your Understanding
         const practiceResult = await solveInlinePractice(page);
         if (practiceResult.solvedCount > 0) {
             logger.success(`Auto-solved ${practiceResult.solvedCount} inline practice question(s).`);

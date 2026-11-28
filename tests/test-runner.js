@@ -6,7 +6,7 @@ import { navigateToUrl, getCurrentUrl } from '../src/browser/navigation.js';
 import { getPageTitle, getPageContent, extractHeadings } from '../src/browser/pageReader.js';
 import { executeTool } from '../src/agent/tools.js';
 import { loadProgress, recordVisit } from '../src/utils/tracker.js';
-import { isGradedOrAssignment } from '../src/agent/autoStudy.js';
+import { isGradedOrAssignment, handleEmbeddedVideos } from '../src/agent/autoStudy.js';
 
 let passed = 0;
 let failed = 0;
@@ -103,6 +103,8 @@ async function runTests() {
 
         const normalLessonCheck = isGradedOrAssignment('15.3.1 The Importance of Explainable AI', 'https://netacad.com/launch', 'Lesson text');
         assert(normalLessonCheck.isGraded === false, 'Auto-Study correctly classifies regular reading topic as non-graded');
+
+        assert(typeof handleEmbeddedVideos === 'function', 'Auto-Study provides embedded video skipping handler');
     } catch (err) {
         assert(false, `Auto-study detection test threw error: ${err.message}`);
     }

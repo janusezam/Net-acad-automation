@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T11:33:47.894Z",
+  "lastUpdated": "2026-11-28T11:45:27.482Z",
   "history": [
     {
       "timestamp": "2026-11-28T11:00:26.270Z",
@@ -42,13 +42,34 @@
       "title": "Test Page",
       "course": "Test Course",
       "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:41:17.335Z",
+      "url": "https://www.netacad.com/launch?id=8568ed99-c06d-44cc-bd3b-c76f79313433&tab=learning",
+      "title": "T352.12026_CCNA: Enterprise Networking, Security, and Automation - Assignments",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:42:28.677Z",
+      "url": "https://www.netacad.com/launch?id=8568ed99-c06d-44cc-bd3b-c76f79313433&tab=learning",
+      "title": "T352.12026_CCNA: Enterprise Networking, Security, and Automation - Assignments",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
+    },
+    {
+      "timestamp": "2026-11-28T11:45:27.482Z",
+      "url": "https://example.com/test",
+      "title": "Test Page",
+      "course": "Test Course",
+      "lesson": "Lesson 1"
     }
   ],
   "currentCourse": "Test Course",
   "currentLesson": "Lesson 1",
   "summaries": {},
   "lastVisited": {
-    "timestamp": "2026-11-28T11:33:47.894Z",
+    "timestamp": "2026-11-28T11:45:27.482Z",
     "url": "https://example.com/test",
     "title": "Test Page",
     "course": "Test Course",
