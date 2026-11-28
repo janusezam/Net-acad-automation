@@ -20,6 +20,7 @@ function printBanner() {
 
     console.log('\nExample Commands / Instructions:');
     console.log('  \x1b[90m>\x1b[0m \x1b[37mOpen NetAcad\x1b[0m');
+    console.log('  \x1b[90m>\x1b[0m \x1b[37mstudy\x1b[0m                  (Auto-read undone topics & practice checks, ask on exams)');
     console.log('  \x1b[90m>\x1b[0m \x1b[37mSummarize my current lesson\x1b[0m');
     console.log('  \x1b[90m>\x1b[0m \x1b[37mExplain this networking question\x1b[0m');
     console.log('  \x1b[90m>\x1b[0m \x1b[37mprogress\x1b[0m           (Show learning tracker data)');
@@ -75,6 +76,40 @@ async function startCli() {
                 await closeBrowser();
                 rl.close();
                 process.exit(0);
+            }
+
+            if (lower === 'study' || lower === 'auto study' || lower.includes('study undone') || lower.includes('read undone')) {
+                const { getActivePage } = await import('./src/browser/browser.js');
+                const { startAutoStudy } = await import('./src/agent/autoStudy.js');
+                const page = await getActivePage();
+
+                console.log('\n\x1b[36m[Starting Auto-Study Engine...]\x1b[0m');
+                console.log('Reading lessons, solving inline practice, and pausing for graded exams/assignments.\n');
+
+                const askPermission = (info) => {
+                    return new Promise((resolve) => {
+                        rl.question(
+                            `\n\x1b[33m[GUARDRAIL CONFIRMATION REQUIRED]\x1b[0m\n` +
+                            `Activity: \x1b[1m${info.title}\x1b[0m\n` +
+                            `Trigger: ${info.reason}\n` +
+                            `Do you want the agent to proceed with this graded assignment/checkpoint? (y/N): `,
+                            (ans) => {
+                                resolve(ans.trim().toLowerCase() === 'y' || ans.trim().toLowerCase() === 'yes');
+                            }
+                        );
+                    });
+                };
+
+                const result = await startAutoStudy(page, {
+                    requestPermission: askPermission,
+                    onTopicCompleted: (t) => {
+                        console.log(`\x1b[32m[Completed Topic ${t.index}]\x1b[0m: ${t.title} (Practice solved: ${t.practiceSolved})`);
+                    }
+                }, 10);
+
+                console.log(`\n\x1b[32m=== Auto-Study Finished: Completed ${result.completedTopics} topics ===\x1b[0m\n`);
+                promptUser();
+                return;
             }
 
             if (lower === 'progress' || lower === 'show progress') {

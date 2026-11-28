@@ -6,6 +6,7 @@ import { navigateToUrl, getCurrentUrl } from '../src/browser/navigation.js';
 import { getPageTitle, getPageContent, extractHeadings } from '../src/browser/pageReader.js';
 import { executeTool } from '../src/agent/tools.js';
 import { loadProgress, recordVisit } from '../src/utils/tracker.js';
+import { isGradedOrAssignment } from '../src/agent/autoStudy.js';
 
 let passed = 0;
 let failed = 0;
@@ -90,6 +91,20 @@ async function runTests() {
         }
     } catch (err) {
         assert(false, `Gemini API test failed: ${err.message}`);
+    }
+
+    // Test 6: Auto-Study Graded Assessment Guardrail Detection
+    try {
+        const examCheck = isGradedOrAssignment('Checkpoint Exam: Network Security Exam', '', '');
+        assert(examCheck.isGraded === true, 'Auto-Study correctly flags "Checkpoint Exam" as graded');
+
+        const packetTracerCheck = isGradedOrAssignment('Packet Tracer - Configure IPv4 and IPv6 ACLs', '', '');
+        assert(packetTracerCheck.isGraded === true, 'Auto-Study correctly flags "Packet Tracer" assignment as graded');
+
+        const normalLessonCheck = isGradedOrAssignment('15.3.1 The Importance of Explainable AI', 'https://netacad.com/launch', 'Lesson text');
+        assert(normalLessonCheck.isGraded === false, 'Auto-Study correctly classifies regular reading topic as non-graded');
+    } catch (err) {
+        assert(false, `Auto-study detection test threw error: ${err.message}`);
     }
 
     console.log('\n\x1b[36m========================================\x1b[0m');
