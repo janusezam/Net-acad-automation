@@ -22,6 +22,19 @@ export async function runAgentLoop(userInstruction) {
     // Helper: Fast-path for explicit user questions / summaries
     const lowerInstruction = userInstruction.toLowerCase();
 
+    // Fast-path: Direct URL navigation (e.g., pasting course links)
+    const urlMatch = userInstruction.match(/https?:\/\/[^\s]+/);
+    if (urlMatch && (lowerInstruction.startsWith('go to') || lowerInstruction.startsWith('open') || lowerInstruction.startsWith('navigate') || userInstruction.trim() === urlMatch[0])) {
+        logger.info(`Fast-path: Navigating directly to ${urlMatch[0]}`);
+        await executeTool('navigate_to_url', { url: urlMatch[0] });
+        const pageTitle = await getPageTitle(page).catch(() => '');
+        return {
+            success: true,
+            stepsExecuted: 1,
+            response: `Successfully navigated to: "${pageTitle || 'Page'}" (${urlMatch[0]}).`
+        };
+    }
+
     // Fast-path: If user simply asked to open NetAcad and we are not there yet
     if (lowerInstruction === 'open netacad' || lowerInstruction === 'open netacad.') {
         const current = await getCurrentUrl(page).catch(() => '');
